@@ -20,6 +20,15 @@ class SystemLog(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
+# Model to store scheduler information
+class SchedulerLog(Base):
+    __tablename__ = "scheduler_logs"
+    id = Column(Integer, primary_key=True, index=True)
+    job_id = Column(Integer, nullable=True)
+    job_name = Column(Integer, nullable=True)
+    executed_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
 async def init_db():
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
